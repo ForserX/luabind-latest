@@ -202,7 +202,6 @@ namespace luabind { namespace detail {
         // need of a mutex
         static lua_State* cache_key = 0;
         static class_registry* registry_cache = 0;
-        if (cache_key == L) return registry_cache;
 
 #endif
 
@@ -213,6 +212,7 @@ namespace luabind { namespace detail {
 
 #ifdef LUABIND_NOT_THREADSAFE
 
+        if (cache_key == L && registry_cache == p) return registry_cache;
         cache_key = L;
         registry_cache = p;
 
